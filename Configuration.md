@@ -57,7 +57,8 @@ The repository does not need to be already present on the machine. It will be fe
 ## Organisation command
 |     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
 |:------------------:|:------------------:|:------------------:| :------------------:|
-| :heavy_check_mark: | :x: |        :x:         |         :x:         |
+| :heavy_check_mark: |         :x:        |        :x:         |         :x:         |
+
 The Organisation command is used to perform the checks and generate pull requests for all repositories in the specified organisation that the provided `Token` has access to.
 
 ```bat
@@ -69,7 +70,8 @@ The organisation name and the token are required command-specific parameters. Th
 ## Global command
 |     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
 |:------------------:|:------------------:|:------------------:| :------------------:|
-| :heavy_check_mark: | :x: |        :x:         |         :x:         |
+| :heavy_check_mark: |        :x:         |        :x:         |         :x:         |
+
 The global command is used to apply updates to all repositories on a server. The limitations imposed are that
 
 * The GitHub API server cannot be the public `github.com` server, it must be a github enterprise server.
@@ -79,6 +81,7 @@ The global command is used to apply updates to all repositories on a server. The
 ## Environment Variables
 
 Tokens can be provided on the command line or via the following Environment Variables
+
 | Name                             | Required?                            | Scopes  | Help |
 |----------------------------------|--------------------------------------|---------|------|  
 | NuKeeper_github_token            | Required for GitHub operations       | repo    |[GitHub](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)|
