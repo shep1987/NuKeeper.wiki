@@ -163,34 +163,48 @@ The order of precedence is:
  3) Default public NuGet.org feed
 
 ## Repository command
-
-Use the repository command to raise multiple pull requests against a GitHub repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
+|     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
+|:------------------:|:------------------:|:------------------:| :------------------:|
+| :heavy_check_mark: | :heavy_check_mark: |        :x:         |         :x:         |
+Use the repository command to raise multiple pull requests against a repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
 
 If you run these command lines regularly, you can automatically get update pull requests [like this one](https://github.com/NuKeeperDotNet/NuKeeper/pull/280) and always keep a project's dependencies up to date.
 
 Raising a pull request is intended to hook into the automated tests and manual review process that you use. You can then choose to merge or reject the pull rquest based on the outcome.
 
-In order to work with GitHub repositories, you will first need [a GitHub personal access token](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/).
+In order to work with repositories, you will first need a personal access token]
+[Github](https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/)
 
 ```bat
-nukeeper repo https://github.com/myorg/myrepo mygithubtoken
+nukeeper repo https://github.com/myorg/myrepo token
 ```
+
+[Azure DevOps](https://docs.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate?view=vsts)
+
+```bat
+nukeeper repo https://dev.azure.com/{org}/{project}/_git/{repo}/ token
+```
+
+### With Arguments
 
 I want one Pull Request that applies a top ten updates to my repository
 
 ```bat
-nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 10 --consolidate
+nukeeper repo url token --maxpr 10 --consolidate
 ```
 
 I want one Pull Request that applies  updates to all packages of the AWS SDK:
 
 ```bat
-nukeeper repo https://github.com/myorg/myrepo mygithubtoken --maxpr 30 --include ^AWSSDK. --consolidate
+nukeeper repo url token --maxpr 30 --include ^AWSSDK. --consolidate
 ```
 
 ### Hidden token
 
-The GitHub token is a secret; often you don't want to put it on the command line, e.g. if this command line is in a script stored in a public repository. In that case, you can put it in the environment variable `NuKeeper_github_token` and NuKeeper will automatically read it from there.
+The token is a secret; often you don't want to put it on the command line, e.g. if this command line is in a script stored in a public repository. In that case, you can put it in the appropriate environment variable blow and NuKeeper will automatically read it from there.
+
+`NuKeeper_github_token`
+`Nukeeper_azure_devops_token`
 
 ```bat
 set NuKeeper_github_token=mygithubtoken
@@ -199,6 +213,8 @@ set NuKeeper_github_token=mygithubtoken
 ### Custom GitHub API server
 
 If you have a a different GitHub server, e.g. one hosted inside your organisation, you need to find out where its API root URL is. You can specify it to Nukeeper with e.g. `--api=https://github.mycompany.com/api/v3`. The default is the public API at `https://api.github.com`
+
+The host must contain the word github to be able to select the right platform
 
 ### Options for controlling pull requests
 
@@ -215,7 +231,9 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 `--age 10d` Do not apply any version change until it has been available for 10 days. The default is 7 days. You can also specify this value in weeks with e.g. `age=6w` or hours with e.g. `age=12h`.
 
 ## Organisation command
-
+|     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
+|:------------------:|:------------------:|:------------------:| :------------------:|
+| :heavy_check_mark: | :x: |        :x:         |         :x:         |
 Use the organisation command to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
 ```bat
@@ -223,7 +241,9 @@ nukeeper org myteam mygithubtoken
 ```
 
 ## Global command
-
+|     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
+|:------------------:|:------------------:|:------------------:| :------------------:|
+| :heavy_check_mark: | :x: |        :x:         |         :x:         |
 Use the global command to update a particular package across your entire github server.
 
 ```bat
