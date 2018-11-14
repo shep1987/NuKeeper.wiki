@@ -163,9 +163,11 @@ The order of precedence is:
  3) Default public NuGet.org feed
 
 ## Repository command
+
 |     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
 |:------------------:|:------------------:|:------------------:| :------------------:|
 | :heavy_check_mark: | :heavy_check_mark: |        :x:         |         :x:         |
+
 Use the repository command to raise multiple pull requests against a repository. The repository does not need to be present on the file system beforehand. It will be fetched to a temporary folder.
 
 If you run these command lines regularly, you can automatically get update pull requests [like this one](https://github.com/NuKeeperDotNet/NuKeeper/pull/280) and always keep a project's dependencies up to date.
@@ -231,9 +233,11 @@ NuKeeper sorts the pull requests, using heuristics so that more impactful update
 `--age 10d` Do not apply any version change until it has been available for 10 days. The default is 7 days. You can also specify this value in weeks with e.g. `age=6w` or hours with e.g. `age=12h`.
 
 ## Organisation command
+
 |     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
 |:------------------:|:------------------:|:------------------:| :------------------:|
-| :heavy_check_mark: | :x: |        :x:         |         :x:         |
+| :heavy_check_mark: |         :x:        |        :x:         |         :x:         |
+
 Use the organisation command to raise multiple pull requests against multiple GitHub repositories within the same [GitHub Organisation](https://help.github.com/articles/about-organizations/).
 
 ```bat
@@ -241,9 +245,11 @@ nukeeper org myteam mygithubtoken
 ```
 
 ## Global command
+
 |     Github         |     AzureDevOps    |      BitBucket     |       GitLab        |
 |:------------------:|:------------------:|:------------------:| :------------------:|
 | :heavy_check_mark: | :x: |        :x:         |         :x:         |
+
 Use the global command to update a particular package across your entire github server.
 
 ```bat
