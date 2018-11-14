@@ -23,9 +23,9 @@ NuKeeper is [a global tool on NuGet](https://www.nuget.org/packages/NuKeeper/). 
 
 NuKeeper will compare the NuGet packages used in your solution to the latest versions available on [NuGet.org](https://www.nuget.org), and:
 
-* List available NuGet package updates on .NET code on the local file system or on a GitHub server.
+* List available NuGet package updates on .NET code on the local file system or on a remote server.
 * Apply NuGet package updates to .NET code on the local file system.
-* Make pull requests containing updates to code on a GitHub server.
+* Make pull requests containing updates to code on a server.
 
 ## Why
 
@@ -59,7 +59,7 @@ Command lines called: `nuget.exe` and/or `dotnet`.
 
 ### Source control
 
-NuKeeper works with git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, or an internal hosted GitHub instance by specifying its location with the `--api` option. You can also apply changes locally with the `update` command.
+NuKeeper works with git, no other source control systems are supported for raising pull requests. You can however use the public `github.com`, `dev.azure.com` or an internal hosted GitHub instance by specifying its location with the `--api` option. You can also apply changes locally with the `update` command.
 
 ### Betas
 
@@ -93,7 +93,7 @@ We do not plan to make NuKeeper a general update tool for multiple languages and
 NuKeeper was initially created raising Pull Requests for the GitHub collaboration platform, in both the public and internal enterprise versions, as this is what we used. The code was tightly coupled to [GitHub Octokit](https://github.com/octokit/octokit.net). However, due to demand for other back ends, and the submitted code; it is now a model where the source control platform is selected at runtime. Supported platforms are:
 
 * [GitHub](https://github.com/)
-* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/) coming soon.
+* [Azure DevOps](https://azure.microsoft.com/en-gb/services/devops/)
 
 NuKeeper is free open source, but you will have to run it yourself to update your code.
 
